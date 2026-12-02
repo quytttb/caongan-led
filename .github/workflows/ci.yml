@@ -167,13 +167,13 @@ jobs:
               export QT_QPA_PLATFORM=offscreen QT_FATAL_WARNINGS=1
               test "$(caongan-led --version)" = "CaonganLed $PACKAGE_VERSION"
               timeout 6s caongan-led > /tmp/offscreen.log 2>&1 || test $? -eq 124
-              grep -q 'config =' /tmp/offscreen.log
+              grep -q "config =" /tmp/offscreen.log
               test -f /tmp/caongan-home/app-data/data/snapshot.db
               unset QT_QPA_PLATFORM QT_FATAL_WARNINGS
               export CAONGAN_LED_BASE_DIR=/tmp/caongan-home/xcb-data
               timeout 45s xvfb-run -a -s "-screen 0 1920x1200x24" \
                 caongan-led > /tmp/xcb.log 2>&1 || test $? -eq 124
-              grep -q 'config =' /tmp/xcb.log
+              grep -q "config =" /tmp/xcb.log
               test -f /tmp/caongan-home/xcb-data/data/snapshot.db
               apt-get remove -y caongan-led
               test ! -e /opt/caongan-led/bin/caongan_led
